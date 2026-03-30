@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About – Smart Grievance Management</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-left">
+      <span class="logo">CitizenGrievance</span>
+    </div>
+    <div class="nav-right">
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('about') }}" class="active">About</a>
+      <a href="{{ url_for('user_login') }}">User</a>
+      <a href="{{ url_for('admin_login') }}">Admin</a>
+    </div>
+  </nav>
+
+  <main class="page-container">
+
+    <header class="page-header">
+      <h1>About This Platform</h1>
+      <p class="subtitle">
+        An AI-powered solution for faster and smarter grievance resolution
+      </p>
+    </header>
+
+    <section class="about-section">
+      <h2>Overview</h2>
+      <p>
+        The <strong>Smart Grievance Management System</strong> is designed to modernize
+        traditional government complaint handling by leveraging
+        <strong>Machine Learning, automation, and intelligent prioritization</strong>.
+      </p>
+      <p>
+        It reduces manual effort, improves response time, and ensures urgent issues
+        receive immediate attention.
+      </p>
+    </section>
+
+    <!-- How It Works -->
+    <section class="about-section">
+      <h2>How It Works</h2>
+      <ul class="feature-list">
+        <li>
+          <strong>Citizen Complaint Submission:</strong>
+          Users submit grievances with location and detailed description.
+        </li>
+        <li>
+          <strong>ML-Based Classification:</strong>
+          The system automatically categorizes complaints such as road issues,
+          water problems, electrical faults, or sanitation.
+        </li>
+        <li>
+          <strong>Priority Detection:</strong>
+          Urgent complaints like accidents, gas leaks, or power failures
+          are highlighted for faster action.
+        </li>
+        <li>
+          <strong>Admin Dashboard:</strong>
+          Administrators can view, filter, update status, and track complaints
+          efficiently.
+        </li>
+      </ul>
+    </section>
+
+
+    <section class="about-section">
+      <h2>Key Benefits</h2>
+      <ul class="benefits-list">
+        <li>⚡ Faster grievance resolution</li>
+        <li>📊 Reduced manual workload</li>
+        <li>🔍 Transparent complaint tracking</li>
+        <li>🤖 Intelligent ML-based decision support</li>
+        <li>👥 Citizen-friendly and easy to use</li>
+      </ul>
+    </section>
+
+  
+    <section class="about-section highlight">
+      <h2>Our Goal</h2>
+      <p>
+        Our mission is to make grievance handling
+        <strong>faster, smarter, transparent, and citizen-centric</strong>,
+        helping authorities respond effectively and build public trust.
+      </p>
+    </section>
+
+  </main>
+
+</body>
+</html>

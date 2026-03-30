@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Login – Smart Grievance</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="nav-left">
+    <span class="logo"> Grievance</span>
+  </div>
+  <div class="nav-right">
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('user_register') }}">Register</a>
+  </div>
+</nav>
+
+<main class="page-container login-page">
+
+  <header class="page-header">
+    <h1>User Login</h1>
+    <p class="subtitle">Access your grievance dashboard</p>
+  </header>
+
+  <form method="POST" class="form-card login-card">
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="user@gmail.com"
+        autocomplete="off"
+        required>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="••••••••"
+        autocomplete="new-password"
+        required>
+    </div>
+
+    <button type="submit" class="primary-btn">
+      Login
+    </button>
+
+  </form>
+
+<p class="auth-link">
+  Don’t have an account?
+  <a href="{{ url_for('user_register') }}">Register here</a>
+</p>
+
+
+</main>
+
+</body>
+</html>

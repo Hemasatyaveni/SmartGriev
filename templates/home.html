@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Grievance Management</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <span class="logo">Citizen Grievance</span>
+    </div>
+    <div class="nav-right">
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('about') }}">About</a>
+      <a href="{{ url_for('user_register') }}">User Register</a>
+      <a href="{{ url_for('user_login') }}">User Login</a>
+      <a href="{{ url_for('admin_login') }}">Admin Login</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-overlay">
+      <h1>SmartGriev</h1>
+      <h2>AI-Powered Citizen Complaint System</h2>
+      <p>
+        A platform where citizens can submit, track, and solve complaints efficiently
+      </p>
+
+      <div class="hero-buttons">
+        <a class="btn primary" href="{{ url_for('user_register') }}">Submit a Complaint</a>
+        <a class="btn secondary" href="{{ url_for('admin_login') }}">Admin Panel</a>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="steps-section">
+    <h2>How to Register & Submit a Grievance</h2>
+
+    <div class="steps-container">
+      <div class="step-card">
+        <span class="step-number">1</span>
+        <h3>User Registration</h3>
+        <p>Create an account using your basic details.</p>
+      </div>
+
+      <div class="step-card">
+        <span class="step-number">2</span>
+        <h3>Login</h3>
+        <p>Login securely to access the grievance portal.</p>
+      </div>
+
+      <div class="step-card">
+        <span class="step-number">3</span>
+        <h3>Submit Complaint</h3>
+        <p>Describe your issue. ML classifies & prioritizes it.</p>
+      </div>
+
+      <div class="step-card">
+        <span class="step-number">4</span>
+        <h3>Track Status</h3>
+        <p>Monitor updates until resolution.</p>
+      </div>
+    </div>
+  </section>
+
+<div id="chatbot-toggle">💬</div>
+
+<div id="chatbot-window" class="chatbot-hidden">
+
+  <div class="chatbot-header">
+    <span class="chatbot-title">Support Chatbot</span>
+  </div>
+
+  <div id="chatbot-messages" class="chatbot-messages">
+    <div class="bot-msg">Hi! I'm your assistant. Ask me anything.</div>
+  </div>
+
+  <div class="chatbot-input-area">
+    <input id="chatbot-input" type="text" placeholder="Type your question..." />
+    <button id="chatbot-send">Send</button>
+    <button type="button" onclick="startVoice()">🎤</button>
+  </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='chatbot.js') }}"></script>
+<!-- Emergency Contacts Section -->
+<section class="emergency-section">
+  <h2>🚨 Emergency Contact Numbers</h2>
+
+  <div class="emergency-container">
+
+    
+
+    <div class="emergency-card">
+      <h3>👮 Police</h3>
+      <p>100</p>
+      <a href="tel:100">Call Now</a>
+    </div>
+
+    <div class="emergency-card">
+      <h3>🚑 Ambulance</h3>
+      <p>108</p>
+      <a href="tel:108">Call Now</a>
+    </div>
+
+    <div class="emergency-card">
+      <h3>🔥 Fire</h3>
+      <p>101</p>
+      <a href="tel:101">Call Now</a>
+    </div>
+
+    <div class="emergency-card">
+      <h3>👩 Women Helpline</h3>
+      <p>1091</p>
+      <a href="tel:1091">Call Now</a>
+    </div>
+
+    <div class="emergency-card">
+      <h3>👶 Child Helpline</h3>
+      <p>1098</p>
+      <a href="tel:1098">Call Now</a>
+    </div>
+
+  </div>
+</section>
+<footer class="footer">
+  <p>© <span id="year"></span> Powered by SmartGriev. All Rights Reserved</p>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
+

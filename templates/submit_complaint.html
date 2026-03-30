@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Submit Complaint</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-left">
+      <span class="logo">User Panel</span>
+    </div>
+    <div class="nav-right">
+      <a href="{{ url_for('user_dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </nav>
+
+  <section class="page-container">
+    <h2>Submit Complaint</h2>
+    <form id="complaintForm" enctype="multipart/form-data">
+      <input type="text" name="location" placeholder="Location" required>
+
+      <textarea name="description" placeholder="Describe the issue" required></textarea>
+
+      <input type="file" name="image" accept="image/*" required>
+
+      <button type="submit">Submit Complaint</button>
+    </form>
+
+  </section>
+<div id="chatbot-toggle">💬</div>
+<div id="chatbot-window" class="chatbot-hidden">
+
+  <div class="chatbot-header">
+    <span class="chatbot-title">Support Chatbot</span>
+  </div>
+
+  <div id="chatbot-messages" class="chatbot-messages">
+    <div class="bot-msg">Hi! I'm your assistant. Ask me anything.</div>
+  </div>
+
+  <div class="chatbot-input-area">
+    <input id="chatbot-input" type="text" placeholder="Type your question..." />
+    <button id="chatbot-send">Send</button>
+    <button type="button" onclick="startVoice()">🎤</button>
+  </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='chatbot.js') }}"></script>
+<script>
+document.getElementById("complaintForm").addEventListener("submit", async function (e) {
+    e.preventDefault(); 
+    const formData = new FormData(this);
+    try {
+        const response = await fetch("/user/submit", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await response.json();
+        alert(data.message || "Complaint processed");
+
+        if (data.success === true && data.redirect) {
+            window.location.href = data.redirect;
+        }
+
+    } catch (error) {
+        alert("❌ Something went wrong. Please try again.");
+        console.error(error);
+    }
+});
+</script>
+
+</body>
+</html>

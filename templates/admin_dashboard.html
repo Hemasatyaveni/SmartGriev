@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard – Smart Grievance</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="nav-left">
+    <span class="logo">Admin Panel</span>
+  </div>
+  <div class="nav-right">
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('logout') }}">Logout</a>
+  </div>
+</nav>
+
+<section class="page-container">
+  <h1>Admin Dashboard</h1>
+
+  <div class="kpi-container">
+    <div class="kpi-card">
+      <h3>Total Issues</h3>
+      <p>{{ total_complaints }}</p>
+    </div>
+    <div class="kpi-card">
+      <h3>Pending</h3>
+      <p>{{ status_dict.get('Pending', 0) }}</p>
+    </div>
+    <div class="kpi-card">
+      <h3>In-Progress</h3>
+      <p>{{ status_dict.get('In-Progress', 0) }}</p>
+    </div>
+    <div class="kpi-card">
+      <h3>Resolved</h3>
+      <p>{{ status_dict.get('Resolved', 0) }}</p>
+    </div>
+  </div>
+
+  <h2>Complaints by Category</h2>
+  <div class="category-container">
+    {% for cat, count in category_counts %}
+      <a class="category-card"
+   href="{{ url_for('admin_category_view', category_name=cat | urlencode) }}">
+        <h4>{{ cat }}</h4>
+        <p>{{ count }} issues</p>
+      </a>
+    {% endfor %}
+  </div>
+
+  <h2>All Complaints (Priority-wise)</h2>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>User</th>
+          <th>Location</th>
+          <th>Description</th>
+          <th>Issue Image</th>
+          <th>Category</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Created At</th> 
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for c in complaints %}
+        <tr>
+          <td>{{ c.id }}</td>
+          <td>{{ c.user.name }}</td>
+          <td>{{ c.location }}</td>
+          <td>{{ c.description }}</td>
+
+          <td>
+            {% if c.image_path %}
+              <img src="{{ url_for('static', filename=c.image_path) }}"
+                   width="100"
+                   style="border-radius:6px;border:1px solid #ccc;cursor:pointer"
+                   onclick="window.open(this.src,'_blank')">
+            {% else %}
+              No Image
+            {% endif %}
+          </td>
+
+          <td>{{ c.predicted_category }}</td>
+          <td>{{ c.priority }}</td>
+          
+          <td>
+            {% if c.status == "Resolved" %}
+              <span style="color:green;font-weight:bold;">Resolved</span>
+            {% elif c.status == "In-Progress" %}
+              <span style="color:orange;font-weight:bold;">In-Progress</span>
+            {% elif c.status == "Rejected" %}
+              <span style="color:red;font-weight:bold;">Rejected</span>
+            {% else %}
+              <span style="color:gray;font-weight:bold;">Pending</span>
+            {% endif %}
+          </td>
+          <td>{{ format_datetime(c.created_at) }}</td>
+          <td>
+            <form method="POST"
+                  action="{{ url_for('admin_update_status', complaint_id=c.id) }}"
+                  style="display:inline-block;">
+              <select name="status">
+                <option value="Pending" {% if c.status=='Pending' %}selected{% endif %}>Pending</option>
+                <option value="In-Progress" {% if c.status=='In-Progress' %}selected{% endif %}>In-Progress</option>
+                <option value="Resolved" {% if c.status=='Resolved' %}selected{% endif %}>Resolved</option>
+                <option value="Rejected" {% if c.status=='Rejected' %}selected{% endif %}>Rejected</option>
+              </select>
+              <button type="submit">Update</button>
+            </form>
+
+            <form method="POST"
+                  action="{{ url_for('admin_delete_complaint', complaint_id=c.id) }}"
+                  style="display:inline-block;margin-left:6px;"
+                  onsubmit="return confirm('Delete this complaint?');">
+              <button type="submit" style="background:#d9534f;">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<audio id="alertSound" preload="auto">
+  <source src="{{ url_for('static', filename='sounds/alert.mp3') }}" type="audio/mpeg">
+</audio>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script>
+  const socket = io();
+
+  socket.on("connect", () => {
+    console.log("✅ Admin connected to Socket.IO");
+  });
+
+  socket.on("new_complaint", function (data) {
+    console.log("🚨 New complaint received:", data);
+
+    alert("🚨 NEW ISSUE RAISED!\n\nLocation: " + data.location + "\nPriority: " + data.priority);
+
+    const audio = document.getElementById("alertSound");
+    audio.currentTime = 0;
+    audio.play().catch(err => console.log("Sound blocked:", err));
+  });
+</script>
+</body>
+</html>

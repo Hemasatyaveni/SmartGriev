@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ category_name }} Issues – Admin</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-left">
+      <span class="logo">Admin Panel</span>
+    </div>
+    <div class="nav-right">
+      <a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </nav>
+
+  <section class="page-container">
+    <h1>{{ category_name }} – Complaints</h1>
+
+    {% if complaints %}
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Location</th>
+            <th>Description</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Update Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in complaints %}
+          <tr>
+            <td>{{ c.id }}</td>
+            <td>{{ c.user.name }}</td>
+            <td>{{ c.location }}</td>
+            <td>{{ c.description }}</td>
+            <td>{{ c.priority }}</td>
+            <td>{{ c.status }}</td>
+            <td>
+              <form method="POST" action="{{ url_for('admin_update_status', complaint_id=c.id) }}">
+                <select name="status">
+                  <option value="Pending" {% if c.status=='Pending' %}selected{% endif %}>Pending</option>
+                  <option value="In-Progress" {% if c.status=='In-Progress' %}selected{% endif %}>In-Progress</option>
+                  <option value="Resolved" {% if c.status=='Resolved' %}selected{% endif %}>Resolved</option>
+                  <option value="Rejected" {% if c.status=='Rejected' %}selected{% endif %}>Rejected</option>
+                </select>
+                <button type="submit">Update</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+      <p>No complaints in this category yet.</p>
+    {% endif %}
+  </section>
+
+</body>
+</html>

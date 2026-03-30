@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-left">
+      <span class="logo">Admin Panel</span>
+    </div>
+    <div class="nav-right">
+      <a href="{{ url_for('index') }}">Home</a>
+    </div>
+  </nav>
+
+  <section class="page-container">
+    <h2>Admin Login</h2>
+    <form method="POST" class="form-card">
+      <input type="email" name="email" placeholder="Email"
+       autocomplete="off" required>
+
+      <input type="password" name="password" placeholder="Password"
+       autocomplete="new-password" required>
+
+      <button type="submit">Login</button>
+    </form>
+  </section>
+</body>
+</html>

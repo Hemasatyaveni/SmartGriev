@@ -1,0 +1,11 @@
+flask
+flask_sqlalchemy
+flask_cors
+scikit-learn
+pandas
+joblib
+sqlalchemy
+openai
+python-dotenv
+transformers
+torch
